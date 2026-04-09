@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструкция по настройке — FastTG</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">FastTG</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Главная</a>
+      <a href="/guide">Инструкция</a>
+      <a href="/faq">FAQ</a>
+      <a href="/terms">Условия</a>
+      <a href="/order" class="nav-cta">Купить</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="page-hdr">
+    <h1>Инструкция по настройке</h1>
+    <p>Подключите прокси за одну минуту</p>
+  </div>
+
+  <section class="section">
+
+    <!-- Buy via website -->
+    <h2 class="section-title">Купить через сайт</h2>
+    <div class="steps" style="max-width:680px;margin:0 auto 48px;">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h3>Заполните форму</h3>
+          <p>Перейдите на <a href="/order">get.freedomxz.xyz/order</a>, выберите тариф и укажите email — на него придёт ключ.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h3>Оплатите через ЮКасса</h3>
+          <p>После нажатия «Перейти к оплате» откроется страница ЮКасса. Поддерживаются карты банков РФ и СНГ.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <h3>Получите письмо с ключом</h3>
+          <p>Сразу после оплаты на указанный email придёт письмо с кнопкой <b>«Подключить прокси»</b>. Проверьте папку «Спам» если письмо не пришло в течение 2–3 минут.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <h3>Нажмите «Подключить прокси» в письме</h3>
+          <p>Нажмите кнопку в письме на телефоне — Telegram откроет окно подтверждения. Нажмите <b>«Включить»</b> — готово ✅</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick method (bot) -->
+    <h2 class="section-title">Подключение через бота</h2>
+    <div class="steps" style="max-width:680px;margin:0 auto 48px;">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div class="step-body">
+          <h3>Купите подписку в боте</h3>
+          <p>Откройте <a href="https://t.me/buytgfastbot">@buytgfastbot</a> и нажмите <b>💳 Купить доступ</b>. Выберите тариф и оплатите.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div class="step-body">
+          <h3>Получите сообщение с кнопкой подключения</h3>
+          <p>После оплаты бот пришлёт сообщение с персональной ссылкой. В тексте сообщения будет гиперссылка <b>«Подключить прокси»</b>, а под сообщением — одноимённая кнопка.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div class="step-body">
+          <h3>Нажмите «Подключить прокси»</h3>
+          <p>Нажмите на гиперссылку в тексте или на кнопку под сообщением — Telegram автоматически откроет окно подтверждения: <b>«Включить этот прокси-сервер?»</b></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div class="step-body">
+          <h3>Нажмите «Включить»</h3>
+          <p>Готово ✅ Прокси подключён. Telegram начнёт работать через прокси немедленно.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage proxy section -->
+    <h2 class="section-title">Где управлять прокси на устройстве</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:28px;">Если прокси отключилось и нужно включить заново — или просто хотите им управлять без бота</p>
+
+    <div class="guide-tab-btns">
+      <button class="tab-btn active" onclick="switchTab('ios', this)">iOS (iPhone)</button>
+      <button class="tab-btn" onclick="switchTab('android', this)">Android</button>
+      <button class="tab-btn" onclick="switchTab('desktop', this)">Desktop</button>
+    </div>
+
+    <!-- iOS -->
+    <div class="tab-content active" id="tab-ios">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <h3>Откройте Настройки Telegram</h3>
+            <p>Нажмите на своё имя в левом верхнем углу → <b>Настройки</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <h3>Конфиденциальность и безопасность → Прокси</h3>
+            <p>Нажмите <b>Конфиденциальность и безопасность</b> → в самом низу раздела <b>Тип подключения</b> → <b>Прокси</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <h3>Включите прокси в списке</h3>
+            <p>Нажмите на ваш прокси в списке — он станет активным. Статус изменится на <b>«Подключено»</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android -->
+    <div class="tab-content" id="tab-android">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <h3>Откройте Настройки Telegram</h3>
+            <p>Нажмите три горизонтальные полоски (меню) → <b>Настройки</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <h3>Конфиденциальность и безопасность → Прокси</h3>
+            <p>Нажмите <b>Конфиденциальность и безопасность</b> → прокрутите вниз → <b>Прокси-сервер</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <h3>Включите прокси</h3>
+            <p>Убедитесь что переключатель <b>«Использовать прокси»</b> включён, и ваш прокси выбран в списке.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="tab-content" id="tab-desktop">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <h3>Откройте Настройки Telegram</h3>
+            <p>Меню (три полоски) → <b>Настройки</b> → <b>Конфиденциальность и безопасность</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <h3>Найдите раздел Прокси</h3>
+            <p>Прокрутите в самый низ → раздел <b>Тип подключения</b></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <h3>Выберите прокси в списке</h3>
+            <p>Нажмите на ваш прокси в списке — Telegram переподключится через него. В статусной строке появится значок прокси.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="cta-banner">
+    <h2>Что-то не получается?</h2>
+    <p>Напишите в поддержку — поможем разобраться.</p>
+    <div class="cta-banner-btns">
+      <a href="/contact" class="btn">Форма обратной связи</a>
+      <a href="https://t.me/buytgfastsupportbot" class="btn btn-outline">Написать в Telegram</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <a href="/faq">FAQ</a>
+    <a href="/guide">Инструкция</a>
+    <a href="/terms">Условия</a>
+    <a href="/contact">Форма обратной связи</a>
+    <a href="https://t.me/buytgfastsupportbot">Telegram</a>
+    <br><br>
+    © 2025 FastTG. Все права защищены.
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>

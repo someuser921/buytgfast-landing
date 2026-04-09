@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — FastTG</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">FastTG</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Главная</a>
+      <a href="/guide">Инструкция</a>
+      <a href="/faq">FAQ</a>
+      <a href="/terms">Условия</a>
+      <a href="/order" class="nav-cta">Купить</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="page-hdr">
+    <h1>Часто задаваемые вопросы</h1>
+    <p>Ответы на самые популярные вопросы о сервисе</p>
+  </div>
+
+  <div class="faq-list">
+
+    <details>
+      <summary>❌ Прокси не работает вместе с VPN</summary>
+      <div class="faq-body">
+        <p>MTProxy и VPN — несовместимы. Нужно что-то одно.</p>
+        <p>Если у вас включён VPN — отключите его перед тем как подключать прокси. Telegram будет работать через MTProxy напрямую, без VPN.</p>
+        <p>Если вам нужны оба одновременно — используйте VPN только для не-Telegram приложений (split tunneling в настройках VPN), а Telegram пусть идёт через прокси.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>🔌 Прокси отключилось или Telegram пишет «The proxy you are using is not configured correctly» / «Прокси настроен неправильно»</summary>
+      <div class="faq-body">
+        <p>Telegram показывает сообщение:<br>
+        <b>«The proxy you are using is not configured correctly and will be disabled. Please find another one.»</b><br>
+        (рус.: «Используемый вами прокси настроен неправильно и будет отключён. Пожалуйста, найдите другой.»)</p>
+        <p><b>С вашим ключом всё в порядке.</b> Это временный сбой на серверах самого Telegram — такое бывает при нагрузке или проблемах в их инфраструктуре. Прокси работает исправно, проблема на стороне Telegram.</p>
+        <p><b>Что делать:</b></p>
+        <ol>
+          <li>Подождите несколько минут — обычно всё восстанавливается само.</li>
+          <li>После восстановления прокси нужно включить заново (Telegram его отключает автоматически при таком сбое). Два способа:
+            <ul>
+              <li>Найдите в чате с ботом сообщение, которое пришло после оплаты — в нём есть гиперссылка и кнопка <b>«Подключить прокси»</b>. Нажмите ещё раз.</li>
+              <li>Или вручную в Telegram: <b>Настройки → Конфиденциальность и безопасность → Прокси</b> → включите прокси в списке</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>🐌 Telegram тормозит или зависает с прокси</summary>
+      <div class="faq-body">
+        <p>Несколько причин и решений:</p>
+        <ol>
+          <li>Зайдите в Telegram: <b>Настройки → Конфиденциальность и безопасность → Прокси</b> → отключите прокси и включите снова.</li>
+          <li>Проверьте интернет — иногда дело в самом соединении, не в прокси.</li>
+          <li>Подождите 2–5 минут. Telegram переподключается к серверу автоматически.</li>
+          <li>Если проблема повторяется — напишите в <a href="https://t.me/buytgfastsupportbot">поддержку</a>.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details>
+      <summary>👤 Можно ли передать ключ другому человеку?</summary>
+      <div class="faq-body">
+        <p>Нет. Каждый ключ — персональный и выдаётся для использования только одним человеком.</p>
+        <p>Согласно условиям использования, при обнаружении передачи ключа третьим лицам — ключ блокируется без возврата средств.</p>
+        <p>Если хотите чтобы кто-то из близких тоже пользовался — оформите им отдельную подписку. Можно пригласить через реферальную ссылку и получить 30 ₽ на баланс.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>💳 Как получить возврат средств?</summary>
+      <div class="faq-body">
+        <p>Возврат средств производится только в случае полной недоступности сервиса по нашей вине более 72 часов подряд.</p>
+        <p>В остальных случаях возврат не производится — это стандартная практика для цифровых услуг.</p>
+        <p>Если у вас возникли проблемы — сначала обратитесь в <a href="https://t.me/buytgfastsupportbot">поддержку</a>. Большинство проблем решаются быстро.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>🎁 Как работает реферальная программа?</summary>
+      <div class="faq-body">
+        <p>Всё просто:</p>
+        <ol>
+          <li>Откройте бота и зайдите в раздел <b>👤 Профиль</b>.</li>
+          <li>Скопируйте свою реферальную ссылку.</li>
+          <li>Отправьте другу — пусть перейдёт по ней и купит подписку.</li>
+          <li>Вам автоматически зачислится 30 ₽ на баланс после оплаты другом.</li>
+        </ol>
+        <p>Баланс можно использовать для продления своей подписки.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="cta-banner">
+    <h2>Остались вопросы?</h2>
+    <p>Напишите в поддержку — ответим быстро.</p>
+    <div class="cta-banner-btns">
+      <a href="/contact" class="btn">Форма обратной связи</a>
+      <a href="https://t.me/buytgfastsupportbot" class="btn btn-outline">Написать в Telegram</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <a href="/faq">FAQ</a>
+    <a href="/guide">Инструкция</a>
+    <a href="/terms">Условия</a>
+    <a href="/contact">Форма обратной связи</a>
+    <a href="https://t.me/buytgfastsupportbot">Telegram</a>
+    <br><br>
+    © 2025 FastTG. Все права защищены.
+  </div>
+</footer>
+
+</body>
+</html>

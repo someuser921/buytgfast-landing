@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поддержка — FastTG</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.contact-wrap { max-width: 480px; margin: 0 auto; padding: 0 0 48px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%; box-sizing: border-box;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 11px 14px;
+  color: var(--text); font-size: 0.95rem; font-family: inherit;
+  transition: border-color .15s;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field textarea { min-height: 140px; resize: vertical; }
+.field-error { color: #f87171; font-size: 0.8rem; margin-top: 4px; display: none; }
+#form-error { color: #f87171; font-size: 0.9rem; margin-bottom: 14px; display: none; }
+#form-success { display: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">FastTG</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Главная</a>
+      <a href="/guide">Инструкция</a>
+      <a href="/faq">FAQ</a>
+      <a href="/terms">Условия</a>
+      <a href="/order" class="nav-cta">Купить</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-hdr">
+    <h1>Поддержка</h1>
+    <p>Опишите проблему — ответим как можно скорее</p>
+  </div>
+
+  <div class="contact-wrap">
+
+    <div id="form-wrap">
+      <div id="form-error"></div>
+
+      <div class="field">
+        <label for="email">Email <span style="color:#f87171">*</span></label>
+        <input type="email" id="email" placeholder="your@email.com" autocomplete="email">
+        <div class="field-error" id="email-err">Введите корректный email</div>
+      </div>
+
+      <div class="field">
+        <label for="order_id">Номер заказа <span style="color:#f87171">*</span></label>
+        <input type="text" id="order_id" placeholder="1038">
+        <div class="field-error" id="order-err">Введите номер заказа (только цифры)</div>
+      </div>
+
+      <div class="field">
+        <label for="message">Сообщение <span style="color:#f87171">*</span></label>
+        <textarea id="message" placeholder="Опишите вашу проблему подробно"></textarea>
+        <div class="field-error" id="msg-err">Сообщение слишком короткое (минимум 10 символов)</div>
+      </div>
+
+      <button class="btn" id="submit-btn" onclick="submitContact()" style="width:100%;">Отправить</button>
+    </div>
+
+    <div id="form-success" class="card" style="text-align:center;padding:32px 24px;">
+      <p style="font-size:1.4rem;margin-bottom:12px;">✅</p>
+      <p style="font-size:1.05rem;font-weight:600;margin-bottom:8px;">Сообщение отправлено</p>
+      <p style="color:var(--muted);">Ответим как можно скорее, в течение 24 часов.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="/faq">FAQ</a>
+    <a href="/guide">Инструкция</a>
+    <a href="/terms">Условия</a>
+    <a href="https://t.me/buytgfastsupportbot">Telegram</a>
+    <br><br>
+    © 2025 FastTG. Все права защищены.
+  </div>
+</footer>
+
+<script>
+function showErr(id, show) {
+  document.getElementById(id).style.display = show ? 'block' : 'none';
+}
+
+async function submitContact() {
+  const btn = document.getElementById('submit-btn');
+  const formErr = document.getElementById('form-error');
+  const email = document.getElementById('email').value.trim();
+  const order_id = document.getElementById('order_id').value.trim().replace(/^#/, '');
+  const message = document.getElementById('message').value.trim();
+
+  // Сброс ошибок
+  ['email-err','order-err','msg-err'].forEach(id => showErr(id, false));
+  formErr.style.display = 'none';
+
+  let valid = true;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showErr('email-err', true); valid = false;
+  }
+  if (!order_id || !/^\d+$/.test(order_id)) {
+    showErr('order-err', true); valid = false;
+  }
+  if (message.length < 10) {
+    showErr('msg-err', true); valid = false;
+  }
+  if (!valid) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Отправляем…';
+
+  try {
+    const resp = await fetch('https://api.freedomxz.xyz/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, order_id, message }),
+    });
+    if (!resp.ok) {
+      const data = await resp.json().catch(() => ({}));
+      throw new Error(data.detail || 'Ошибка сервера');
+    }
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  } catch (e) {
+    formErr.textContent = e.message;
+    formErr.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Отправить';
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплата прошла — FastTG</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">FastTG</a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Главная</a>
+      <a href="/guide">Инструкция</a>
+      <a href="/faq">FAQ</a>
+      <a href="/terms">Условия</a>
+      <a href="/order" class="nav-cta">Купить</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-hdr">
+    <h1>✅ Оплата прошла!</h1>
+    <p>Ключ отправлен на вашу почту</p>
+  </div>
+
+  <div style="max-width:520px;margin:0 auto 48px;text-align:center;">
+    <div class="card" style="margin-bottom:24px;">
+      <p id="order-num" style="color:#888;font-size:0.9rem;margin-bottom:12px;"></p>
+      <p style="font-size:1.05rem;line-height:1.7;">
+        Проверьте входящие — письмо с персональной ссылкой для подключения уже в пути.<br><br>
+        Если письма нет через 2–3 минуты — проверьте папку <b>Спам</b>.
+      </p>
+    </div>
+
+    <a href="/guide" class="btn btn-outline" style="display:block;margin-bottom:12px;">Инструкция по подключению</a>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="/contact" class="btn btn-outline">Форма обратной связи</a>
+      <a href="https://t.me/buytgfastsupportbot" class="btn btn-outline">Написать в Telegram</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="/faq">FAQ</a>
+    <a href="/guide">Инструкция</a>
+    <a href="/terms">Условия</a>
+    <a href="/contact">Форма обратной связи</a>
+    <a href="https://t.me/buytgfastsupportbot">Telegram</a>
+    <br><br>
+    © 2025 FastTG. Все права защищены.
+  </div>
+</footer>
+
+<script>
+const orderId = new URLSearchParams(location.search).get('order_id')
+if (orderId) document.getElementById('order-num').textContent = 'Заказ #' + orderId
+</script>
+</body>
+</html>
